@@ -7,14 +7,9 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
     session_start();
 }
 $cfg = dirname(__DIR__) . '/config.php';
-
-if (!file_exists($cfg)) {
-    $cfg = dirname(__DIR__) . '/config.example.php';
-}
-
 if (!file_exists($cfg)) {
     http_response_code(500);
-    exit('Configuration file not found.');
+    exit('Setup required: copy config.example.php to config.php. Follow README.md.');
 }
 
 require_once $cfg;

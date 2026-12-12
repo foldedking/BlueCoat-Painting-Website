@@ -1,4 +1,3 @@
-
 <?php
 // Database settings: environment variables override local defaults.
 define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
