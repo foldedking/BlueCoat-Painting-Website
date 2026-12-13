@@ -9,9 +9,9 @@ define('DB_PASS', getenv('DB_PASS') ?: '');
 // TLS certificate path for the online TiDB connection.
 define('DB_SSL_CA', getenv('DB_SSL_CA') ?: '');
 
-define('SITE_NAME', 'Your Painting Company');
-define('SITE_PHONE', '+1 (473) 000-0000');
-define('SITE_EMAIL', 'hello@example.com');
+define('SITE_NAME', 'BlueCoat Painting');
+define('SITE_PHONE', '+1 (473) 418-2155');
+define('SITE_EMAIL', 'jerrycharles@gmail.com');
 
 define('UPLOAD_DIR', __DIR__ . '/uploads/');
 define('MAX_UPLOAD_BYTES', 5 * 1024 * 1024);
