@@ -36,11 +36,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ];
             header('Location: dashboard.php');
             exit;
-        } catch (PDOException $ex) {
-            $err = $ex->getCode() === '23000'
-                ? 'An account already exists for that email address.'
-                : 'Unable to create the account. Please try again.';
-        }
+       } catch (PDOException $ex) {
+    error_log(
+        'BlueCoat registration database error: '
+        . $ex->getCode()
+        . ' - '
+        . $ex->getMessage()
+    );
+
+    $err = $ex->getCode() === '23000'
+        ? 'An account already exists for that email address.'
+        : 'Unable to create the account. Please try again.';
+}
     }
 }
 
