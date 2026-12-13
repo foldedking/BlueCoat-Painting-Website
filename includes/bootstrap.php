@@ -41,6 +41,16 @@ function db(): PDO {
             $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
         }
 
+        if (defined('DB_SSL_CA') && DB_SSL_CA !== '') {
+    error_log(
+        'BlueCoat CA check: exists='
+        . (file_exists(DB_SSL_CA) ? 'yes' : 'no')
+        . ', readable='
+        . (is_readable(DB_SSL_CA) ? 'yes' : 'no')
+        . ', size='
+        . (file_exists(DB_SSL_CA) ? filesize(DB_SSL_CA) : 0)
+    );
+}
         $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
     }
 
